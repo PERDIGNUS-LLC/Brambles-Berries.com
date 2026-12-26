@@ -15,7 +15,8 @@
   function getCart() {
     try {
       const raw = localStorage.getItem(CART_KEY);
-      return raw ? JSON.parse(raw) : [];
+      const cart = raw ? JSON.parse(raw) : [];
+      return Array.isArray(cart) ? cart : [];
     } catch {
       return [];
     }
@@ -162,6 +163,64 @@
 
     updateCartCount();
   }
+
+  // Shop product cards use the same cart schema as the Customizer.
+  // The Customizer's separate #add-to-cart handler is left untouched.
+  document.querySelectorAll(".product-card .add-to-cart-button").forEach(button => {
+    const card = button.closest(".product-card");
+    if (!card) return;
+
+    const priceId = card.dataset.priceId;
+    const size = card.dataset.size;
+    const name = card.querySelector("h3")?.textContent.trim();
+    const priceText = card.querySelector(".price")?.textContent.trim() || "";
+    const price = Number(priceText.replace(/[$,\s]/g, ""));
+    const image = card.querySelector("img")?.getAttribute("src") || "";
+
+    // Ivy currently references the existing Watermelon Stripe price ID.
+    // Do not let a customer pay for the wrong product. This check stops
+    // applying as soon as Ivy is assigned its own correct Stripe price ID.
+    const wrongWatermelonMapping =
+      priceId === "price_1SBzJw7ywjQM5ca8ve87p3Io" &&
+      name !== "Watermelon Stool (Small)";
+
+    if (!priceId || !name || !priceText || !Number.isFinite(price) || price <= 0 ||
+        !["S", "L"].includes(size) || wrongWatermelonMapping) {
+      button.disabled = true;
+      button.textContent = "Temporarily unavailable";
+      button.title = "Please contact us about this product.";
+      return;
+    }
+
+    button.addEventListener("click", (event) => {
+      event.preventDefault();
+
+      const cart = getCart();
+      // Combine repeated clicks on the same standard product, but never
+      // combine a standard stool with a Customizer design or quote.
+      const existing = cart.find(item =>
+        item.priceId === priceId && item.name === name &&
+        item.size === size && item.price === price && !item.meta
+      );
+
+      if (existing) {
+        existing.quantity = (Number(existing.quantity) || 1) + 1;
+      } else {
+        cart.push({ priceId, name, price, quantity: 1, size, image });
+      }
+
+      try {
+        setCart(cart);
+      } catch (error) {
+        console.error("Unable to save shopping cart:", error);
+        alert("We couldn't save your cart. Please try again or free up browser storage.");
+        return;
+      }
+
+      updateCartCount();
+      openCart();
+    });
+  });
 
   // Checkout
   if (checkoutBtn) {
