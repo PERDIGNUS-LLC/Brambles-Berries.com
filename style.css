@@ -1218,3 +1218,65 @@ h3 { font-size: 1.4rem; color: var(--primary-green); margin-bottom: 0.5em;}
         max-width: 520px;
     }
 }
+
+/* --- Storefront card alignment & shared navigation --- */
+.main-nav {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.main-nav ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: clamp(12px, 2vw, 25px);
+    row-gap: 10px;
+}
+
+.main-nav a {
+    white-space: nowrap;
+}
+
+/* Keep the price and purchase button in a consistent bottom section,
+   even when product names occupy different numbers of lines. */
+.shop-page .product-card {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-width: 0;
+}
+
+.shop-page .product-card > img {
+    flex-shrink: 0;
+}
+
+.shop-page .product-card > h3 {
+    padding: 20px 18px 12px;
+}
+
+.shop-page .product-card > .price {
+    font-family: var(--heading-font);
+    font-size: 1.55rem;
+    font-weight: 700;
+    font-variant-numeric: lining-nums tabular-nums;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+    margin: auto 16px 20px;
+}
+
+.shop-page .product-card > .add-to-cart-button {
+    align-self: center;
+    flex-shrink: 0;
+    width: min(190px, calc(100% - 32px));
+    min-height: 52px;
+    padding: 8px 12px;
+    margin: 0 16px 25px;
+    line-height: 1.2;
+    font-family: var(--body-font);
+}
+
+.shop-page .product-card > .add-to-cart-button:disabled {
+    background-color: #77766f;
+    color: #fff;
+    cursor: not-allowed;
+    transform: none;
+}
