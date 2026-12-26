@@ -17,7 +17,7 @@
         .form-group label {
             font-weight: bold;
             margin-bottom: 5px;
-            color: #4a5d23; /* Darker green for Brambles theme */
+            color: var(--primary-green); /* Darker green for Brambles theme */
         }
 
         .form-group input {
@@ -51,7 +51,7 @@
 </head>
 <body>
     <div class="container" style="max-width:480px; margin:40px auto; padding: 20px; background: #fffcf5; border-radius: 8px;">
-        <h2 style="color: #4a5d23;">Shipping Information</h2>
+        <h2 style="color: var(--primary-green);">Shipping Information</h2>
         <p>Please enter your shipping address so we can calculate the exact shipping cost.</p>
 
         <form id="shippingForm" autocomplete="on">
@@ -87,7 +87,7 @@
         </form>
 
         <div id="ratesContainer" style="margin-top:30px; display:none;">
-            <h3 style="color: #4a5d23;">Select a Shipping Method</h3>
+            <h3 style="color: var(--primary-green);">Select a Shipping Method</h3>
             <div id="ratesList"></div>
         </div>
 
